@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solo Leveler — Web Demo</title>
+  <style>
+    :root{
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --accent:#4f46e5;
+      --danger:#ef4444;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    /* Oddiy ranglar */
+
+/* Dark rejim tugmasi uchun maxsus rang */
+body.dark .toggle-theme {
+  background: #2563eb; /* Biroz ochroq ko‘k */
+  color: #f9fafb;
+}
+
+
+    .div112{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }  
+  
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(79,70,229,0.06), transparent 10%),
+        var(--bg);
+      padding:24px;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrapper{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:16px;
+      padding:10px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    }
+    .qahramon{
+        text-align: center;
+        padding: 2px ;
+    }
+
+    .solooo{
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .hero-avatar{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background-image: url('https://i.imgur.com/0y0y0y0.png');
+      background-size:cover;
+      background-position:center;
+      margin:0 auto 12px;
+      box-shadow: 0 6px 14px rgba(79,70,229,0.12);
+    }
+
+    .hero-name{ text-align:center; font-size:20px; font-weight:700; margin-bottom:6px; }
+    .meta{ text-align:center; color:var(--muted); font-size:13px; margin-bottom:14px; }
+
+    .stats{ display:flex; justify-content:space-between; gap:8px; margin-bottom:14px; }
+    .stat{
+      flex:1;
+      background:linear-gradient(180deg, rgba(79,70,229,0.04), rgba(15,23,42,0.01));
+      padding:10px;
+      border-radius:10px;
+      text-align:center;
+    }
+    .stat strong{ display:block; font-size:18px; }
+    .xp-bar{
+      height:12px; background:#eee; border-radius:999px; overflow:hidden; margin-top:8px;
+    }
+    .xp-bar > i{ display:block; height:100%; background:linear-gradient(90deg,var(--accent),#7c3aed); width:0%; transition:width 600ms cubic-bezier(.2,.9,.2,1); }
+
+    .controls{ display:flex; gap:10px; justify-content:center; margin-top:10px; }
+    button.btn{
+      border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600; color:#fff;
+      box-shadow:0 6px 14px rgba(79,70,229,0.12);
+    }
+    .btn.gain{ background:var(--accent); }
+    .btn.small{ padding:8px 0; width: 55px; font-size:10px; color:#111; background:#f3f4f6; box-shadow:none; }
+
+    .btn.reset{ background:var(--danger); box-shadow:0 6px 14px rgba(239,68,68,0.12); }
+
+    /* Right column (log + items) */
+    .right{
+      display:flex; flex-direction:column; gap:16px;
+    }
+
+    .panel{ background:var(--card); border-radius:12px; padding:14px; box-shadow:0 6px 18px rgba(15,23,42,0.04); }
+
+    .log{ max-height:220px; overflow:auto; font-size:14px; color:var(--muted); padding-right:8px; }
+    .log p{ margin:8px 0; line-height:1.3; }
+
+    .items{ display:flex; gap:10px; flex-wrap:wrap; }
+    .item{
+      min-width:110px;
+      background:var(--glass);
+      border-radius:10px;
+      padding:10px;
+      display:flex; flex-direction:column; gap:6px; align-items:flex-start;
+    }
+    .item h4{ margin:0; font-size:14px; }
+    .item small{ color:var(--muted); font-size:12px; }
+
+    footer{ text-align:center; color:var(--muted); margin-top:18px; font-size:13px }
+    .topline{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .inline-input{ margin: 0 auto; padding: 3px 0; display:flex; gap:8px; align-items:center; }
+    input[type="text"]{ padding:8px 10px; border-radius:8px; border:1px solid #e6e6e6; min-width:160px; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+            <div class="solooo" style="font-weight:700">Solo Leveler — Web</div>
+        
+        <div class="qahramon" style="color:var(--muted); font-size:13px">Qahramonni kuchaytirish demo</div>
+      <div class="topline">
+        <div>
+        </div>
+        <div class="inline-input">
+          <input id="heroNameInput" placeholder="Ism (Jungwoo)" type="text" />
+          <button id="renameBtn" class="btn small">O'zgartir</button>
+        </div>
+      </div>
+      <div class="hero-avatar" id="heroAvatar" title="Qahramon avatar"></div>
+      <div class="hero-name" id="heroName">Jungwoo</div>
+      <div class="meta" id="heroMeta">Level 1 · Power 10</div>
+
+      <div class="stats">
+        <div class="stat">
+          <div>Level</div>
+          <strong id="level">1</strong>
+        </div>
+        <div class="stat">
+          <div>Power</div>
+          <strong id="power">10</strong>
+        </div>
+        <div class="stat">
+          <div>Next XP</div>
+          <strong id="nextXp">50</strong>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:13px; color:var(--muted)">XP: <span id="xpText">0</span> / <span id="xpNeededText">50</span></div>
+          <div style="font-size:13px; color:var(--muted)">Progress</div>
+        </div>
+        <div class="xp-bar" aria-hidden="true">
+          <i id="xpFill"></i>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn gain" id="gain10">Gain XP +10</button>
+        <button class="btn gain" id="gain25">Gain XP +25</button>
+        <button class="btn small" id="autoFight">Auto Fight</button>
+        <button class="btn reset" id="resetBtn">Reset</button>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:center;">
+        <button class="btn small" id="saveBtn" style="background:#e6f0ff; color:#0b1f6a">Saqlash</button>
+        <button class="btn small" id="loadBtn" style="background:#fffef0; color:#6a4b00">Yuklash</button>
+      </div>
+
+      <footer>
+        LocalStorage asosida saqlanadi — brauzerni yopsangiz ham saqlanadi.
+      </footer>
+    </div>
+
+    <div class="right">
+      <div class="panel">
+        <h3 style="margin:0 0 6px 0">Activity Log</h3>
+        <div class="log" id="log"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 8px 0">Inventory & Items</h3>
+        <div class="items" id="items"></div>
+        <p style="color:var(--muted); margin-top:8px; font-size:13px">Jihozlaringiz Powerga taʼsir qiladi — ularni taqdim etish uchun "Equip" tugmasini bosing.</p>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 8px 0">Options</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn small" id="addItem">+ Add Sword</button>
+          <button class="btn small" id="clearLog">Clear Log</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * Data model & storage
+     ***********************/
+    const STORAGE_KEY = 'solo-leveler-hero-v1';
+    const ITEMS_KEY = 'solo-leveler-items-v1';
+
+    const DEFAULT_HERO = {
+      name: 'Jungwoo',
+      level: 1,
+      xp: 0,
+      power: 10,
+      equippedItemId: null
+    };
+
+    // Example items (id, title, power)
+    const DEFAULT_ITEMS = [
+      { id: 1, title: 'Rusty Dagger', power: 2 },
+      { id: 2, title: 'Bronze Sword', power: 6 }
+    ];
+
+    // State
+    let hero = {...DEFAULT_HERO};
+    let items = [...DEFAULT_ITEMS];
+    let autoFightInterval = null;
+
+    /***********************
+     * Leveling formulas
+     ***********************/
+    // xpNeeded must be deterministic and clearly defined.
+    function xpNeeded(level){
+      // base 50, increases ~20% each level (rounded)
+      // compute iteratively to avoid floating errors
+      return Math.round(50 * Math.pow(1.18, level - 1));
+    }
+
+    function powerFromLevel(level){
+      // base power growth per level
+      return 10 + Math.floor((level - 1) * 5 + Math.pow(level - 1, 1.15) * 2);
+    }
+
+    /***********************
+     * DOM helpers
+     ***********************/
+    const $ = id => document.getElementById(id);
+    const logEl = $('log');
+    const xpFill = $('xpFill');
+
+    function saveAll(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(hero));
+      localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
+      addLog('Saved to localStorage.');
+    }
+
+    function loadAll(){
+      const h = localStorage.getItem(STORAGE_KEY);
+      const it = localStorage.getItem(ITEMS_KEY);
+      if (h) hero = JSON.parse(h);
+      if (it) items = JSON.parse(it);
+      renderAll();
+      addLog('Loaded from localStorage.');
+    }
+
+    function resetAll(){
+      hero = {...DEFAULT_HERO};
+      items = [...DEFAULT_ITEMS];
+      saveAll();
+      renderAll();
+      addLog('State reset to defaults.');
+    }
+
+    /***********************
+     * Core actions
+     ***********************/
+    function addXP(amount){
+      // careful arithmetic step-by-step
+      let remaining = hero.xp + amount;
+      let lvl = hero.level;
+      let gained = 0;
+      while (remaining >= xpNeeded(lvl)) {
+        remaining -= xpNeeded(lvl);
+        lvl += 1;
+        gained += 1;
+      }
+      hero.level = lvl;
+      hero.xp = remaining;
+      // recalc base power from level plus equipped
+      const base = powerFromLevel(hero.level);
+      const equipBonus = getEquippedPower();
+      hero.power = base + equipBonus;
+      renderAll();
+      addLog(`Gained ${amount} XP${gained? ` — Leveled up ${gained}x!` : ''}`);
+    }
+
+    function getEquippedPower(){
+      if (!hero.equippedItemId) return 0;
+      const it = items.find(i => i.id === hero.equippedItemId);
+      return it ? it.power : 0;
+    }
+
+    function equipItem(id){
+      hero.equippedItemId = id;
+      hero.power = powerFromLevel(hero.level) + getEquippedPower();
+      renderAll();
+      addLog(`Equipped item: ${items.find(i=>i.id===id).title}`);
+    }
+
+    function addItem(){
+      const nextId = items.length ? Math.max(...items.map(i=>i.id)) + 1 : 1;
+      const newItem = { id: nextId, title: `Sword #${nextId}`, power: Math.floor(3 + Math.random()*10) };
+      items.push(newItem);
+      saveAll();
+      renderItems();
+      addLog(`Added item: ${newItem.title} (+${newItem.power} power)`);
+    }
+
+    /***********************
+     * Rendering
+     ***********************/
+    function renderAll(){
+      $('heroName').textContent = hero.name;
+      $('heroMeta').textContent = `Level ${hero.level} · Power ${hero.power}`;
+      $('level').textContent = hero.level;
+      $('power').textContent = hero.power;
+      const next = xpNeeded(hero.level);
+      $('nextXp').textContent = next;
+      $('xpNeededText').textContent = next;
+      $('xpText').textContent = hero.xp;
+      const pct = Math.min(100, Math.round((hero.xp / next) * 100));
+      xpFill.style.width = pct + '%';
+      renderItems();
+    }
+
+    function renderItems(){
+      const container = $('items');
+      container.innerHTML = '';
+      items.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <h4>${escapeHtml(it.title)}</h4>
+          <small>Power: +${it.power}</small>
+          <div style="margin-top:8px; display:flex; gap:8px; width:100%;">
+            <button class="btn small" data-equip="${it.id}">Equip</button>
+            <button class="btn small" data-drop="${it.id}" style="background:#fff; color:#111">Drop</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      // attach handlers
+      container.querySelectorAll('[data-equip]').forEach(b => {
+        b.addEventListener('click', (e) => {
+          const id = Number(e.currentTarget.getAttribute('data-equip'));
+          equipItem(id);
+        });
+      });
+      container.querySelectorAll('[data-drop]').forEach(b => {
+        b.addEventListener('click', (e) => {
+          const id = Number(e.currentTarget.getAttribute('data-drop'));
+          items = items.filter(x=>x.id !== id);
+          if (hero.equippedItemId === id) hero.equippedItemId = null;
+          saveAll();
+          renderAll();
+          addLog(`Dropped item id ${id}`);
+        });
+      });
+    }
+
+    /***********************
+     * Logging
+     ***********************/
+    function addLog(text){
+      const p = document.createElement('p');
+      const t = new Date().toLocaleTimeString();
+      p.textContent = `[${t}] ${text}`;
+      logEl.prepend(p);
+    }
+
+    /***********************
+     * Utility
+     ***********************/
+    function escapeHtml(s){
+      return String(s)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#039;');
+    }
+
+    /***********************
+     * Wire UI
+     ***********************/
+    document.addEventListener('DOMContentLoaded', () => {
+      // init
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const itstored = localStorage.getItem(ITEMS_KEY);
+      if (stored) hero = JSON.parse(stored);
+      if (itstored) items = JSON.parse(itstored);
+
+      renderAll();
+      addLog('App started');
+
+      // Buttons
+      $('gain10').addEventListener('click', ()=> addXP(10));
+      $('gain25').addEventListener('click', ()=> addXP(25));
+      $('resetBtn').addEventListener('click', ()=> {
+        if (confirm('Hammasini asl holatga qaytarilsinmi?')) resetAll();
+      });
+      $('saveBtn').addEventListener('click', saveAll);
+      $('loadBtn').addEventListener('click', loadAll);
+
+      $('renameBtn').addEventListener('click', ()=> {
+        const v = $('heroNameInput').value.trim();
+        if (v) {
+          hero.name = v;
+          saveAll();
+          renderAll();
+          addLog(`Name changed to ${v}`);
+          $('heroNameInput').value = '';
+        } else alert('Ism kiriting.');
+      });
+
+      $('addItem').addEventListener('click', addItem);
+      $('clearLog').addEventListener('click', ()=> logEl.innerHTML='');
+
+      // Auto fight
+      $('autoFight').addEventListener('click', ()=> {
+        if (!autoFightInterval){
+          autoFightInterval = setInterval(()=> addXP(5 + Math.floor(Math.random()*8)), 900);
+          $('autoFight').textContent = 'Stop Auto';
+          addLog('Auto fight boshlangan.');
+        } else {
+          clearInterval(autoFightInterval);
+          autoFightInterval = null;
+          $('autoFight').textContent = 'Auto Fight';
+          addLog('Auto fight toʻxtatildi.');
+        }
+      });
+
+      // keyboard: space to gain 10xp
+      window.addEventListener('keydown', (e)=> {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          addXP(10);
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
